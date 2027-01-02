@@ -29,10 +29,11 @@ export const SITE_CONFIG = {
    */
   navItems: [
     { id: 'home', label: 'Home', href: '#home', implemented: true },
-    { id: 'about', label: 'About', href: '#about', implemented: false },
-    { id: 'projects', label: 'Projects', href: '#projects', implemented: false },
-    { id: 'experience', label: 'Experience', href: '#experience', implemented: false },
-    { id: 'contact', label: 'Contact', href: '#contact', implemented: false },
+    { id: 'about', label: 'About', href: '#about', implemented: true },
+    { id: 'skills', label: 'Skills', href: '#skills', implemented: true },
+    { id: 'projects', label: 'Projects', href: '#projects', implemented: true },
+    { id: 'experience', label: 'Experience', href: '#experience', implemented: true },
+    { id: 'contact', label: 'Contact', href: '#contact', implemented: true },
   ] satisfies NavItem[],
   /**
    * Verified social, contact & resume links.

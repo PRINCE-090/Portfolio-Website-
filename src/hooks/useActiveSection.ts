@@ -1,37 +1,50 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks the currently active section ID using IntersectionObserver
- * for smooth navigation highlight states.
+ * Tracks the currently active section ID based on scroll position.
+ * Works reliably for both short and tall sections regardless of viewport height.
  */
 export function useActiveSection(sectionIds: string[], defaultId = 'home'): string {
   const [activeId, setActiveId] = useState(defaultId);
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const resolveActiveSection = () => {
+      const elements = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) return;
+      if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      // Activation line just below the fixed navbar (~30% down the viewport)
+      const activationLine = Math.max(120, window.innerHeight * 0.3);
+      let current = elements[0].id;
 
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
+      for (const el of elements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= activationLine) {
+          current = el.id;
         }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      // Ensure the final section highlights cleanly when scrolled to the bottom
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (reachedBottom) {
+        current = elements[elements.length - 1].id;
+      }
+
+      setActiveId(current);
+    };
+
+    resolveActiveSection();
+    window.addEventListener('scroll', resolveActiveSection, { passive: true });
+    window.addEventListener('resize', resolveActiveSection, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', resolveActiveSection);
+      window.removeEventListener('resize', resolveActiveSection);
+    };
   }, [sectionIds]);
 
   return activeId;

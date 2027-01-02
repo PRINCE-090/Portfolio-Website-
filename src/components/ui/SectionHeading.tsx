@@ -1,6 +1,7 @@
 import { cn } from '@/lib/cn';
 
 export interface SectionHeadingProps {
+  id?: string;
   eyebrow?: string;
   title: string;
   description?: string;
@@ -9,6 +10,7 @@ export interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -29,7 +31,10 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="text-[length:var(--text-display)] font-semibold leading-[var(--text-display--line-height)] tracking-[var(--text-display--letter-spacing)] text-gradient-light">
+      <h2
+        id={id}
+        className="pb-1 text-[length:var(--text-display)] font-semibold leading-[var(--text-display--line-height)] tracking-[var(--text-display--letter-spacing)] text-gradient-light"
+      >
         {title}
       </h2>
       {description && (
