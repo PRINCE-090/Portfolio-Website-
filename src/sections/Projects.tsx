@@ -1,9 +1,9 @@
 import { ArrowUpRight, Award, Github } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { SectionShell } from '@/components/layout/SectionShell';
-import { Reveal } from '@/components/motion/Reveal';
+import { AnimatedCounter, Reveal } from '@/components/motion';
+import { AlgoSenseLayeredWorkflow } from '@/components/projects/AlgoSenseLayeredWorkflow';
 import {
-  AlgoSenseVisual,
   NetInspectVisual,
   RetinExVisual,
 } from '@/components/projects/ProjectVisuals';
@@ -13,12 +13,28 @@ import { PORTFOLIO_PROJECTS, type PortfolioProject } from '@/data/projects';
 function renderVisual(variant: PortfolioProject['visualVariant']) {
   switch (variant) {
     case 'algosense':
-      return <AlgoSenseVisual />;
+      return <AlgoSenseLayeredWorkflow />;
     case 'retinex':
       return <RetinExVisual />;
     case 'netinspect':
       return <NetInspectVisual />;
   }
+}
+
+function renderMetricValue(value: string) {
+  const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return value;
+  const numeric = Number(match[1]);
+  const suffix = match[2] ?? '';
+  const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
+  return (
+    <AnimatedCounter
+      value={numeric}
+      decimals={decimals}
+      suffix={suffix}
+      duration={1.05}
+    />
+  );
 }
 
 export function Projects() {
@@ -54,7 +70,7 @@ export function Projects() {
         <div className="mt-12 flex flex-col gap-6">
           {/* Primary Featured Project: ALGO-SENSE */}
           {featuredProject && (
-            <Reveal delay={0.06}>
+            <Reveal delay={0.06} scale={0.985}>
               <div className="relative">
                 {/* Refined top-edge emerald shimmer */}
                 <div
@@ -142,14 +158,14 @@ export function Projects() {
                       {renderVisual(featuredProject.visualVariant)}
 
                       {featuredProject.metrics && (
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                           {featuredProject.metrics.map((metric) => (
                             <div
                               key={metric.label}
                               className="rounded-xl border border-border-subtle bg-bg-void/70 px-3.5 py-3"
                             >
-                              <p className="font-display text-base font-semibold tracking-tight text-gradient-accent sm:text-xl">
-                                {metric.value}
+                              <p className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-gradient-accent sm:text-xl">
+                                {renderMetricValue(metric.value)}
                               </p>
                               <p className="mt-0.5 font-mono text-[10px] leading-tight text-text-tertiary">
                                 {metric.label}
@@ -168,7 +184,7 @@ export function Projects() {
           {/* Secondary Projects Grid: RetinEx & NetInspect */}
           <div className="grid gap-6 lg:grid-cols-2">
             {secondaryProjects.map((project, idx) => (
-              <Reveal key={project.id} delay={0.1 + idx * 0.06} className="h-full">
+              <Reveal key={project.id} delay={0.1 + idx * 0.08} scale={0.98} className="h-full">
                 <Card
                   interactive
                   padding="lg"
@@ -259,7 +275,7 @@ export function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${project.title} on GitHub`}
-                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-border-default bg-bg-surface/80 px-5 text-xs font-medium text-text-primary transition-all duration-200 hover:border-border-accent hover:bg-bg-elevated focus-ring"
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-border-default bg-bg-surface/80 px-5 text-xs font-medium text-text-primary transition-all duration-200 hover:border-border-accent hover:bg-bg-elevated active:scale-[0.98] focus-ring"
                       >
                         <Github className="h-3.5 w-3.5 text-accent-300" />
                         <span>View on GitHub</span>

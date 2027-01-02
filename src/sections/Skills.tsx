@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/Container';
 import { SectionShell } from '@/components/layout/SectionShell';
 import { Reveal } from '@/components/motion/Reveal';
+import { TechEcosystem } from '@/components/skills/TechEcosystem';
 import { Card, SectionHeading } from '@/components/ui';
 import { SKILL_CATEGORIES } from '@/data/skills';
 
@@ -36,7 +37,8 @@ export function Skills() {
             return (
               <Reveal
                 key={category.id}
-                delay={idx * 0.05}
+                delay={idx * 0.06}
+                scale={0.97}
                 className="h-full"
               >
                 <Card
@@ -87,6 +89,9 @@ export function Skills() {
             );
           })}
         </div>
+
+        {/* Interactive Hub-and-Spoke Technology Ecosystem */}
+        <TechEcosystem />
       </Container>
     </SectionShell>
   );

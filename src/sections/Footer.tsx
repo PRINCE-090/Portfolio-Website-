@@ -1,5 +1,6 @@
 import { Download, Github, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
+import { Reveal } from '@/components/motion';
 import { SITE_CONFIG } from '@/config/site';
 
 export function Footer() {
@@ -8,6 +9,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border-subtle bg-bg-void/95">
       <Container size="wide" className="py-10 sm:py-12">
+        <Reveal y={14} duration={0.6}>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           {/* Identity */}
           <div className="flex flex-col gap-2">
@@ -89,6 +91,7 @@ export function Footer() {
             Built with React, TypeScript &amp; Tailwind CSS
           </p>
         </div>
+        </Reveal>
       </Container>
     </footer>
   );

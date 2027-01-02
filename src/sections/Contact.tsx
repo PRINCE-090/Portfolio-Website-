@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { SectionShell } from '@/components/layout/SectionShell';
@@ -33,6 +35,23 @@ const CONTACT_CHANNELS = [
 ] as const;
 
 export function Contact() {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end end'],
+  });
+  const glowScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [shouldReduceMotion ? 1 : 0.9, 1.04]
+  );
+  const glowOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.7, 1],
+    [shouldReduceMotion ? 1 : 0.45, 0.95, 1]
+  );
+
   return (
     <SectionShell
       id="contact"
@@ -40,12 +59,16 @@ export function Contact() {
       className="scroll-mt-20 pb-16 sm:pb-24"
     >
       <Container size="wide" className="relative z-10">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-border-default bg-bg-surface/85 px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
-            {/* Signature cinematic emerald bottom glow inspired by reference */}
-            <div
+        <Reveal scale={0.985}>
+          <div
+            ref={cardRef}
+            className="relative overflow-hidden rounded-[2rem] border border-border-default bg-bg-surface/85 px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+          >
+            {/* Signature cinematic emerald bottom glow with scroll bloom */}
+            <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 aurora-cta"
+              style={{ scale: glowScale, opacity: glowOpacity }}
+              className="pointer-events-none absolute inset-0 aurora-cta will-change-transform"
             />
             <div
               aria-hidden="true"
@@ -93,7 +116,7 @@ export function Contact() {
                       target={channel.external ? '_blank' : undefined}
                       rel={channel.external ? 'noopener noreferrer' : undefined}
                       aria-label={channel.ariaLabel}
-                      className="group flex flex-col items-start gap-2 rounded-2xl border border-border-subtle bg-bg-void/65 p-5 text-left backdrop-blur-md transition-all duration-200 hover:border-border-accent/70 hover:bg-bg-elevated/80 focus-ring"
+                      className="group flex flex-col items-start gap-2 rounded-2xl border border-border-subtle bg-bg-void/65 p-5 text-left backdrop-blur-md transition-all duration-200 hover:border-border-accent/70 hover:bg-bg-elevated/80 active:scale-[0.98] focus-ring"
                     >
                       <div className="flex w-full items-center justify-between gap-2">
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border-default bg-white/[0.04] text-accent-300 transition-colors group-hover:border-border-accent/60 group-hover:bg-accent-500/10">

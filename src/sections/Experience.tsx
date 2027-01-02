@@ -37,7 +37,7 @@ export function Experience() {
           />
         </Reveal>
 
-        <Reveal delay={0.08} className="mt-12">
+        <Reveal delay={0.08} scale={0.985} className="mt-12">
           <div className="relative pl-6 sm:pl-9">
             {/* Vertical timeline rail */}
             <div

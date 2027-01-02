@@ -216,3 +216,26 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(52, 211, 153, 0.35);
 }
+
+/* Subtle ambient aurora drift inspired by the reference hero atmosphere */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate(-50%, 0px) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate(-50%, 16px) scale(1.06);
+    opacity: 0.44;
+  }
+}
+
+.animate-aurora-drift {
+  animation: aurora-drift 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-drift {
+    animation: none;
+  }
+}

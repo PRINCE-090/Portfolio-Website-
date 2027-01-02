@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { SectionShell } from '@/components/layout/SectionShell';
-import { Reveal } from '@/components/motion/Reveal';
+import { AnimatedCounter, Reveal } from '@/components/motion';
 import { Badge, Card, Divider, SectionHeading } from '@/components/ui';
 import { SITE_CONFIG } from '@/config/site';
 
@@ -130,7 +130,7 @@ export function About() {
 
           {/* Academic Dossier Card Column */}
           <div className="lg:col-span-5 lg:pt-2">
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} scale={0.97}>
               <div className="relative">
                 {/* Refined top-edge emerald accent */}
                 <div
@@ -183,7 +183,16 @@ export function About() {
                                 : 'text-right text-sm font-medium text-text-primary'
                             }
                           >
-                            {detail.value}
+                            {isAccent ? (
+                              <AnimatedCounter
+                                value={Number(SITE_CONFIG.cgpa)}
+                                decimals={1}
+                                suffix=" / 10"
+                                duration={1.0}
+                              />
+                            ) : (
+                              detail.value
+                            )}
                           </dd>
                         </div>
                       );

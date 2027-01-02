@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDown,
   ArrowRight,
@@ -12,8 +13,9 @@ import {
   Mail,
   Terminal,
 } from 'lucide-react';
+import { HeroLaptopVisual } from '@/components/hero/HeroLaptopVisual';
 import { Container } from '@/components/layout/Container';
-import { MOTION_EASE } from '@/components/motion/Reveal';
+import { AnimatedCounter, MOTION_EASE } from '@/components/motion';
 import { Badge } from '@/components/ui';
 import { SITE_CONFIG } from '@/config/site';
 
@@ -25,33 +27,58 @@ const IDENTITY_ITEMS = [
 ] as const;
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-linked parallax echoing the reference hero stage
+  const copyY = useTransform(scrollYProgress, [0, 0.55], [0, shouldReduceMotion ? 0 : -32]);
+  const copyOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.45],
+    [1, shouldReduceMotion ? 1 : 0.35]
+  );
+  const hintOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.14],
+    [1, shouldReduceMotion ? 1 : 0]
+  );
+  const hintY = useTransform(scrollYProgress, [0, 0.14], [0, shouldReduceMotion ? 0 : 10]);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12"
+      className="relative flex flex-col justify-center overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-16"
     >
       {/* Restrained cinematic emerald aurora & architectural grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[760px] aurora-hero"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[820px] aurora-hero"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[680px] grid-backdrop opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[680px] grid-backdrop opacity-65"
       />
-      {/* Subtle diagonal soft emerald light arc inspired by reference */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-120px] h-[520px] w-[1080px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+        className="animate-aurora-drift pointer-events-none absolute left-1/2 top-[-120px] h-[520px] w-[1080px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.12) 45%, transparent 72%)',
+            'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.26) 0%, rgba(6, 78, 59, 0.14) 45%, transparent 72%)',
         }}
       />
 
       <Container size="wide" className="relative z-10">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        {/* Centered Editorial Hero Copy (mirrors reference composition) */}
+        <motion.div
+          style={{ y: copyY, opacity: copyOpacity }}
+          className="mx-auto flex max-w-4xl flex-col items-center text-center will-change-transform"
+        >
           {/* Availability Indicator */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -92,7 +119,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: MOTION_EASE }}
-            className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:gap-3.5"
+            className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:gap-3.5"
           >
             <a
               href="#projects"
@@ -154,39 +181,47 @@ export function Hero() {
               <span>{SITE_CONFIG.links.emailAddress}</span>
             </a>
           </motion.div>
-        </div>
 
-        {/* Framed Editorial Profile Console (signature dark hero anchor) */}
+          {/* Scroll Cue (fades out immediately on scroll like reference) */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            style={{ opacity: hintOpacity, y: hintY }}
+            className="mt-6 flex justify-center"
+          >
+            <a
+              href="#about"
+              className="group inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium text-text-tertiary transition-colors hover:text-text-secondary focus-ring"
+            >
+              <span>Scroll to open</span>
+              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          </motion.div>
+        </motion.div>
+
+        {/* Monumental Centered 3D Laptop Showcase (exact reference style) */}
+        <HeroLaptopVisual />
+
+        {/* Verified Academic Snapshot Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4, ease: MOTION_EASE }}
-          className="relative mx-auto mt-9 max-w-5xl sm:mt-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: MOTION_EASE }}
+          className="relative mx-auto mt-12 max-w-5xl sm:mt-16"
         >
-          {/* Subtle top edge emerald shimmer */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-px left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent-400/50 to-transparent"
-          />
-
-          <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-default bg-gradient-to-b from-bg-elevated/75 via-bg-surface/85 to-bg-canvas/95 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-            {/* Minimal top window bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle px-5 py-3 sm:px-7">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-                <span className="h-2.5 w-2.5 rounded-full bg-accent-400/50" />
-                <span className="ml-2 font-mono text-[11px] text-text-tertiary">
-                  prince-kumar / profile
-                </span>
-              </div>
+          <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-default bg-gradient-to-b from-bg-elevated/70 via-bg-surface/85 to-bg-canvas/95 backdrop-blur-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle px-5 py-3 sm:px-6">
+              <span className="font-mono text-[11px] text-text-tertiary">
+                prince-kumar / profile
+              </span>
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-text-secondary">
                 <GraduationCap className="h-3.5 w-3.5 text-accent-400" />
                 <span>{SITE_CONFIG.university}</span>
               </div>
             </div>
 
-            {/* Verified academic snapshot */}
             <div className="grid grid-cols-1 divide-y divide-border-subtle sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               <div className="px-5 py-4 sm:px-6 sm:py-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-text-tertiary">
@@ -217,9 +252,12 @@ export function Hero() {
                   Academic Standing
                 </p>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
-                  <span className="font-display text-2xl font-semibold tracking-tight text-gradient-accent">
-                    {SITE_CONFIG.cgpa}
-                  </span>
+                  <AnimatedCounter
+                    value={Number(SITE_CONFIG.cgpa)}
+                    decimals={1}
+                    duration={0.95}
+                    className="font-display text-2xl font-semibold tracking-tight text-gradient-accent"
+                  />
                   <span className="font-mono text-xs text-text-tertiary">
                     / 10 CGPA
                   </span>
@@ -227,7 +265,6 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Technical Identity Strip */}
             <div className="border-t border-border-subtle bg-white/[0.015] px-5 py-3.5 sm:px-6">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-between">
                 {IDENTITY_ITEMS.map(({ label, icon: Icon }) => (
@@ -242,22 +279,6 @@ export function Hero() {
               </div>
             </div>
           </div>
-        </motion.div>
-
-        {/* Scroll Cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="mt-6 flex justify-center sm:mt-7"
-        >
-          <a
-            href="#about"
-            className="group inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-text-tertiary transition-colors hover:text-text-secondary focus-ring"
-          >
-            <span>Scroll to explore</span>
-            <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-          </a>
         </motion.div>
       </Container>
     </section>
